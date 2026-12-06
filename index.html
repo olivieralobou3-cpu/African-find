@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFRICA FIND</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#17221d}
+header{background:#087b50;color:white;padding:22px 16px}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0}
+main{max-width:850px;margin:auto;padding:18px}
+.search{display:flex;gap:8px;margin:15px 0}
+input,select,button{padding:13px;border:1px solid #ddd;border-radius:9px;font-size:15px}
+input{width:100%;min-width:0}
+button{background:#087b50;color:white;border:0;font-weight:bold;cursor:pointer}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.categories button{background:white;color:#087b50;border:1px solid #087b50}
+h2{font-size:21px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:white;padding:15px;border-radius:12px;box-shadow:0 2px 8px #00000010}
+.emoji{font-size:42px}
+.price{color:#087b50;font-weight:bold;font-size:19px}
+.card small{color:#666}
+footer{text-align:center;padding:25px;color:#666}
+</style>
+</head>
+<body>
+<header>
+<h1>🌍 AFRICA FIND</h1>
+<p>Trouvez ce que vous cherchez, partout en Afrique.</p>
+</header>
+<main>
+<h2>Que recherchez-vous ?</h2>
+<div class="search">
+<input id="search" placeholder="Ex : téléphone, vêtements, mécanicien...">
+<button onclick="searchItems()">Chercher</button>
+</div>
+<div class="categories">
+<button onclick="filterItems('Tous')">Tout</button>
+<button onclick="filterItems('Électronique')">Électronique</button>
+<button onclick="filterItems('Mode')">Mode</button>
+<button onclick="filterItems('Services')">Services</button>
+</div>
+<h2>Découvrir les annonces</h2>
+<div class="products" id="products"></div>
+</main>
+<footer>AFRICA FIND — Le marché africain à portée de main 🌍</footer>
+<script>
+const items=[
+{emoji:"📱",name:"Téléphone portable",category:"Électronique",price:"À découvrir",country:"Ghana"},
+{emoji:"👕",name:"Vêtements",category:"Mode",price:"À découvrir",country:"Burkina Faso"},
+{emoji:"🔧",name:"Réparation automobile",category:"Services",price:"Sur demande",country:"Ghana"},
+{emoji:"💻",name:"Ordinateur",category:"Électronique",price:"À découvrir",country:"Burkina Faso"}
+];
+function display(list){
+document.getElementById("products").innerHTML=list.length?list.map(x=>`
+<div class="card">
+<div class="emoji">${x.emoji}</div>
+<h3>${x.name}</h3>
+<p class="price">${x.price}</p>
+<small>${x.category} · ${x.country}</small>
+</div>`).join(""):"Aucune annonce trouvée.";
+}
+function filterItems(category){
+display(category==="Tous"?items:items.filter(x=>x.category===category));
+}
+function searchItems(){
+let q=document.getElementById("search").value.toLowerCase();
+display(items.filter(x=>(x.name+" "+x.category+" "+x.country).toLowerCase().includes(q)));
+}
+display(items);
+</script>
+</body>
+  </html>
+  
